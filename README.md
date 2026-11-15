@@ -1,4 +1,4 @@
 # Kita Tolong Kita
-IMD318 group project: corporate website for a student laundry and ironing service platform.
+IMD318 group project. A single-page corporate website for a student laundry and ironing platform, with a built-in student portal (demo).
 
-Open `index.html` to view. Pages are in `pages/`, styles in `css/`, scripts in `js/`.
+Open `index.html`. Styles in `css/`, scripts in `js/`, photos go in `images/`.
