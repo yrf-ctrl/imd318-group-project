@@ -1,97 +1,77 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Kita Tolong Kita connects UiTM Rembau students with trusted student providers for laundry and ironing.">
-<title>Kita Tolong Kita | Student laundry and ironing</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kita Tolong Kita</title>
+<meta name="theme-color" content="#fbf9f5">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("ktk_th")||"light"}catch(e){}</script>
+<meta name="author" content="Kita Tolong Kita team, UiTM Rembau">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500&family=Noto+Serif+SC:wght@400;500&display=swap">
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/app.css">
 </head>
 <body>
-<header class="top"><div class="wrap bar0">
+<header><div class="wrap">
 <a class="logo" href="#home">Kita Tolong Kita</a>
-<button class="burger" aria-label="Menu" aria-expanded="false">Menu</button>
-<nav><a href="#about">About</a><a href="#services">Services</a><a href="#how">How it works</a><a href="#contact">Contact</a><a class="pill" href="#login">Sign in</a></nav>
+<nav><a href="#about" data-t="n_about"></a><a href="#services" data-t="n_services"></a><a href="#book" data-t="n_book"></a><a href="#team" data-t="n_team"></a><a href="#contact" data-t="n_contact"></a></nav>
+<div class="tools"><div class="lang" role="group" aria-label="Language"><button data-l="en">EN</button><button data-l="ms">BM</button><button data-l="zh">中文</button></div><button id="theme" class="tbtn" aria-label="Toggle dark mode" title="Light / Dark" aria-pressed="false"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg></button>
+<button class="btn" id="signin" data-t="signin"></button></div>
 </div></header>
-<main id="home">
-<section class="hero"><div class="wrap hg">
-<div>
-<h1><span class="sl">Fresh clothes.</span><span class="sl">Zero hassle.</span><span class="sl g">Built by students.</span></h1>
-<p class="lead sl">Kita Tolong Kita connects UiTM Rembau students with trusted student providers for laundry and ironing. Book in a minute, pay your way, and get back to your day.</p>
-<p class="sl"><a class="btn" href="#book">Book a service</a> <a class="btn ghost" href="#how">See how it works</a></p>
-</div>
-<aside class="hc sr"><div class="ph"><span>Hero photo</span></div><p><b>Laundry. Ironing. Both.</b><br><small>Established 2026 · UiTM Rembau</small></p></aside>
+
+<main>
+<section class="hero" id="home"><div class="wrap">
+<h1 data-t="h1"></h1><p class="lead" data-t="sub"></p>
+<a class="btn fill" href="#book" data-t="cta"></a>
+<div class="est" data-t="est"></div>
 </div></section>
 
-<section class="sec" id="services"><div class="wrap">
-<h2>Simple services. Fair prices.</h2>
-<p class="sub">Every order is handled by a fellow student, so prices stay low and the money stays on campus.</p>
-<div class="grid3">
-<article class="card"><div class="ph"><span>Laundry photo</span></div><h3>Laundry</h3><p>Wash, dry and fold for your weekly load.</p><p class="pr">RM 5.00 <small>per piece + RM 1.00 charge</small></p></article>
-<article class="card"><div class="ph"><span>Ironing photo</span></div><h3>Ironing</h3><p>Crisp shirts, baju kurung and uniforms, ready to wear.</p><p class="pr">RM 3.00 <small>per piece + RM 0.50 charge</small></p></article>
-<article class="card"><div class="ph"><span>Combined photo</span></div><h3>Laundry and ironing</h3><p>The full service in one booking, with one pickup and one return.</p><p class="pr">Choose a provider who offers both</p></article>
+<section id="about"><div class="wrap about">
+<div><h2 data-t="a_h"></h2><p class="lead" data-t="a_p"></p></div>
+<div class="vals">
+<div><b data-t="v1h"></b><span data-t="v1"></span></div>
+<div><b data-t="v2h"></b><span data-t="v2"></span></div>
+<div><b data-t="v3h"></b><span data-t="v3"></span></div>
 </div></div></section>
 
-<section class="sec alt" id="how"><div class="wrap">
-<h2>How it works</h2>
-<div class="flow">
-<div><b>1</b><h3>Create an account</h3><p>Sign up with your Student ID in under a minute.</p></div>
-<div><b>2</b><h3>Choose and book</h3><p>Pick a service, then a provider you like.</p></div>
-<div><b>3</b><h3>Pay your way</h3><p>Scan a QR code or pay cash to your provider.</p></div>
-<div><b>4</b><h3>Track and confirm</h3><p>Follow your order and confirm when it is done.</p></div>
-</div>
-<div class="faq"><details><summary>Who can use Kita Tolong Kita?</summary><p>Any currently enrolled UiTM student.</p></details>
-<details><summary>Can I become a provider?</summary><p>Yes. Register from your dashboard, choose your services and switch Active or Inactive whenever you like.</p></details>
-<details><summary>Can I change a booking?</summary><p>You can edit or cancel a booking until the provider accepts it.</p></details></div>
+<section class="alt" id="services"><div class="wrap">
+<h2 data-t="s_h"></h2>
+<div class="rows">
+<div class="row"><h3 data-t="s1"></h3><p data-t="s1d"></p><span class="price">RM 5 / kg</span></div>
+<div class="row"><h3 data-t="s2"></h3><p data-t="s2d"></p><span class="price">RM 1 / pc</span></div>
+<div class="row"><h3 data-t="s3"></h3><p data-t="s3d"></p><span class="price">RM 8 / kg</span></div>
+</div></div></section>
+
+<section id="team" class="alt"><div class="wrap">
+<h2 data-t="t_h"></h2><p class="lead" data-t="t_p"></p>
+<div class="team" id="team5"></div>
+<div class="org" aria-label="Organisation chart">
+<div class="n">Asyraf<small data-t="o0"></small></div><div class="l"></div><div class="bar"></div>
+<div class="kids">
+<div><div class="n"><span data-t="o1"></span><small>Member 2</small></div></div>
+<div><div class="n"><span data-t="o2"></span><small>Member 3</small></div></div>
+<div><div class="n"><span data-t="o3"></span><small>Member 4</small></div></div>
+<div><div class="n"><span data-t="o4"></span><small>Member 5</small></div></div>
+</div></div>
 </div></section>
 
-<section class="sec" id="about"><div class="wrap">
-<h2>About Kita Tolong Kita</h2>
-<div class="two">
-<div><p>“Kita tolong kita” means we help each other. We started in 2026 at UiTM Rembau, where busy timetables and limited facilities make everyday chores harder than they should be.</p>
-<p>Our platform lets students who need laundry or ironing done meet students who want to earn. Customers save time. Providers earn on their own schedule, safely on campus.</p>
-<p><em>Write more about your story here.</em></p></div>
-<div class="mv"><div class="card"><h3>Mission</h3><p>Make daily student life easier and create fair income inside the campus community.</p></div>
-<div class="card"><h3>Vision</h3><p>The most trusted student service platform in Malaysian universities.</p></div>
-<div class="card"><h3>Values</h3><p>Community first. Fair prices. Trust and accountability.</p></div></div>
-</div>
-<div class="stats"><div><b>2026</b>Established</div><div><b>2</b>Core services</div><div><b>1 min</b>To book</div><div><b>5</b>Founders</div></div>
-
-<h2 class="h2s">Meet the team</h2>
-<div class="team">
-<article><div class="ph sq"><span>Photo</span></div><h3>Mohamad Asyraf</h3><small>Group Leader</small><p>Short intro goes here.</p></article>
-<article><div class="ph sq"><span>Photo</span></div><h3>Khairul Idzwan</h3><small>Role title</small><p>Short intro goes here.</p></article>
-<article><div class="ph sq"><span>Photo</span></div><h3>Amirul Rasyid</h3><small>Role title</small><p>Short intro goes here.</p></article>
-<article><div class="ph sq"><span>Photo</span></div><h3>Sazaril</h3><small>Role title</small><p>Short intro goes here.</p></article>
-<article><div class="ph sq"><span>Photo</span></div><h3>Syukri</h3><small>Role title</small><p>Short intro goes here.</p></article>
-</div>
-
-<h2 class="h2s">How we are organised</h2>
-<div class="org"><div class="nd"><b>Group Leader</b><br><small>Direction and delivery</small></div><i></i>
-<div class="kids"><div class="nd"><b>Operations</b><br><small>Bookings and providers</small></div><div class="nd"><b>Technology</b><br><small>Website and database</small></div><div class="nd"><b>Design</b><br><small>Brand and experience</small></div><div class="nd"><b>Marketing</b><br><small>Social media and growth</small></div></div></div>
-
-<h2 class="h2s">Our journey</h2>
-<div class="tl"><div><b>Early 2026</b><p>The idea: students helping students.</p></div><div><b>Mid 2026</b><p>Database designed and prototype built.</p></div><div><b>Now</b><p>Launching at UiTM Rembau.</p></div></div>
-</div></section>
-
-<section class="sec alt" id="contact"><div class="wrap two">
-<div><h2>Contact</h2><p>Questions, feedback, or want to join as a provider? We would love to hear from you.</p>
-<p>hello@kitatolongkita.com<br>UiTM Cawangan Negeri Sembilan, Kampus Rembau</p></div>
-<form id="cf" novalidate><label>Name<input id="n"></label><label>Email<input id="e" type="email"></label><label>Message<textarea id="m" rows="4"></textarea></label><p class="err" id="er" role="alert"></p><button class="btn">Send message</button></form>
+<section id="contact"><div class="wrap">
+<h2 data-t="c_h"></h2>
+<p class="lead" data-t="c_p"></p>
+<p style="margin-top:18px"><a href="mailto:kitatolongkita@example.com" style="color:var(--gold)">kitatolongkita@example.com</a></p>
 </div></section>
 </main>
 
-<footer><div class="wrap foot">
-<div><b>Kita Tolong Kita</b><p>Established 2026. A student services platform built for UiTM Rembau.</p></div>
-<div class="fl"><b>Explore</b><a href="#about">About</a><a href="#services">Services</a><a href="#how">How it works</a><a href="#contact">Contact</a><a href="#login">Student portal</a></div>
-<div><b>Credits</b><p>IMD318 Group Project, UiTM<br>Created by Asyraf, Khairul Idzwan, Amirul Rasyid, Sazaril, Syukri<br>Last updated: <span id="updated"></span></p></div>
+<footer><div class="wrap">
+<div>© 2026 Kita Tolong Kita · UiTM Rembau<br><span data-t="upd"></span> 3 Dec 2026</div>
+<nav aria-label="Site map"><a href="#about" data-t="n_about"></a><a href="#services" data-t="n_services"></a><a href="#book" data-t="n_book"></a><a href="#team" data-t="n_team"></a><a href="#contact" data-t="n_contact"></a></nav>
 </div></footer>
 
-<div id="portal" hidden><div id="app"></div></div>
+
+<div id="portal" hidden><button class="tbtn pth" data-a="th" aria-label="Toggle dark mode"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg></button><div id="app"></div></div>
 <div id="md"></div>
-<div class="modal" id="cm" hidden><div class="box"><h2>Thank you</h2><p id="ct"></p><button class="btn" id="cc">Close</button></div></div>
+
 <script src="js/script.js"></script>
 <script src="js/app.js"></script>
 </body>
