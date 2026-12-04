@@ -1,7 +1,14 @@
-/* Student portal. Every rule is scoped to #portal, #md or #tt so it never touches the website. */
+/* =====================================================================
+   KITA TOLONG KITA | STUDENT PORTAL STYLES (css/app.css)
+   Every rule is scoped to #portal, #md (popups) or #tt (toasts), so it never touches the website.
+   ===================================================================== */
 #portal{position:fixed;inset:0;z-index:60;overflow:auto;background:var(--ink);color:var(--text);font:300 15px/1.65 var(--sans);scroll-behavior:smooth}
 #portal[hidden]{display:none}
-#portal .pth{position:fixed;right:18px;bottom:18px;z-index:5;background:var(--ink)}
+/* ===== 1. PAGE SHELL, language + theme buttons (bottom right) ===== */#portal .fab{position:fixed;right:18px;bottom:18px;z-index:5;display:flex;gap:8px;align-items:center}
+#portal .fab .tbtn{background:var(--ink)}
+#portal .lg2{display:flex;background:var(--ink);border:1px solid var(--line);border-radius:30px;padding:3px}
+#portal .lg2 button{background:none;border:0;color:var(--mute);font:400 12px var(--sans);padding:7px 10px;border-radius:20px;cursor:pointer;transition:.25s}
+#portal .lg2 button.on{background:var(--gold);color:var(--onfill)}
 #portal h1,#portal h2,#portal h3{font-family:var(--serif);font-weight:500;line-height:1.15;letter-spacing:-.01em}
 #portal h2{font-size:clamp(26px,3vw,38px);margin:0 0 6px}
 #portal h3{font-size:20px;margin:0 0 10px}
@@ -12,7 +19,7 @@
 #portal b{font-weight:500;color:var(--text)}
 #portal #app>*{animation:prise .55s cubic-bezier(.2,.7,.2,1) both}
 @keyframes prise{from{opacity:0;transform:translateY(16px)}}
-#portal .bar{position:sticky;top:0;z-index:4;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px clamp(18px,4vw,48px);background:var(--hdr);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+/* ===== 2. TOP BAR, TABS AND PHONE DOCK ===== */#portal .bar{position:sticky;top:0;z-index:4;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px clamp(18px,4vw,48px);background:var(--hdr);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
 #portal .bar .lg{font:500 22px var(--serif);color:var(--text)!important;white-space:nowrap}
 #portal .bar span{display:flex;align-items:center;gap:8px;min-width:0}
 #portal .bar em{font-style:normal;color:var(--mute);font-size:14px;max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -21,10 +28,13 @@
 #portal .tabs a:hover{color:var(--text)!important}
 #portal .tabs a.on{color:var(--text)!important;border-color:var(--gold)}
 #portal .dock{display:none}
-#portal .bt,#portal .bt2{display:inline-block;background:none;border:1px solid var(--line);color:var(--text)!important;padding:9px 18px;font:400 13px var(--sans);cursor:pointer;text-decoration:none;transition:.3s;border-radius:2px}
+/* ===== 3. BUTTONS ===== */#portal .bt,#portal .bt2{display:inline-block;background:none;border:1px solid var(--line);color:var(--text)!important;padding:9px 18px;font:400 13px var(--sans);cursor:pointer;text-decoration:none;transition:.3s;border-radius:2px}
 #portal .bt:hover,#portal .bt2:hover{border-color:var(--gold);transform:translateY(-1px)}
 #portal .bt2.gd{border-color:var(--gold);color:var(--gold)!important}
 #portal .bt2.gd:hover{background:var(--gold);color:var(--onfill)!important}
+#portal .bt2.cl{display:inline-flex;align-items:center;gap:6px}
+#portal .bt2.cl svg{width:14px;height:14px;fill:currentColor}
+#portal .opt.pr .cl{margin-left:auto;flex:none}
 #portal .bt2.dg:hover,#portal .btn.dg{border-color:#b3412f;background:#b3412f;color:#fff!important}
 #portal .pb,#portal .btn{position:relative;overflow:hidden;display:inline-block;background:linear-gradient(135deg,#d8bb70,#a98530);color:#1a1230!important;border:0;padding:13px 30px;font:500 14px var(--sans);letter-spacing:.03em;cursor:pointer;text-decoration:none;border-radius:2px;box-shadow:0 12px 26px -12px rgba(169,133,48,.9);transition:.3s}
 #portal .pb:after,#portal .btn:after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);transition:left .6s}
@@ -33,7 +43,7 @@
 #portal .pb.off{background:none;color:var(--text)!important;border:1px solid var(--line);box-shadow:none}
 #portal form .pb{margin-top:10px}
 #portal main{max-width:1000px;margin:0 auto;padding:44px clamp(18px,4vw,48px) 100px}
-#portal .hc{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding:clamp(26px,4vw,44px);margin-bottom:22px;border-radius:6px;color:#f4efe4;background:radial-gradient(500px 240px at 90% 0,rgba(216,187,112,.28),transparent),linear-gradient(135deg,#2a1560,#4b2a7b 60%,#1a0d40);box-shadow:0 30px 60px -30px rgba(40,20,90,.8);position:relative;overflow:hidden}
+/* ===== 4. DASHBOARD: greeting card, stats, quick actions ===== */#portal .hc{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding:clamp(26px,4vw,44px);margin-bottom:22px;border-radius:6px;color:#f4efe4;background:radial-gradient(500px 240px at 90% 0,rgba(216,187,112,.28),transparent),linear-gradient(135deg,#2a1560,#4b2a7b 60%,#1a0d40);box-shadow:0 30px 60px -30px rgba(40,20,90,.8);position:relative;overflow:hidden}
 #portal .hc:after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;border:1px solid rgba(216,187,112,.45);box-shadow:0 0 0 24px transparent,0 0 0 25px rgba(216,187,112,.2)}
 #portal .hc>*{position:relative;z-index:1}
 #portal .hc small{color:#d8bb70;letter-spacing:.14em;text-transform:uppercase;font-size:11px}
@@ -57,7 +67,7 @@
 #portal .g2 .cd{margin:0}
 #portal .cd{border:1px solid var(--line);padding:24px 26px;margin:0 0 22px;background:var(--alt);min-width:0}
 #portal .note{border-left:2px solid var(--gold);padding:10px 16px;background:var(--alt);margin-bottom:22px!important}
-#portal dl.pf{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px 24px;margin:0}
+/* ===== 5. PROFILE LIST: long values (emails) are cut with "..." so they never break the layout ===== */#portal dl.pf{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px 24px;margin:0}
 #portal dl.pf.one{grid-template-columns:1fr;gap:10px}
 #portal dl.pf>div{min-width:0}
 #portal dt{font-size:11px;letter-spacing:.08em;color:var(--mute);text-transform:uppercase}
@@ -69,7 +79,7 @@
 #portal .chips button.on,#portal .chips button:hover{border-color:var(--gold);color:var(--text)}
 #portal .chips button.on{background:rgba(216,187,112,.16)}
 #portal .mt{color:var(--mute)}
-#portal .bl{display:grid;gap:14px}
+/* ===== 6. BOOKING CARDS ===== */#portal .bl{display:grid;gap:14px}
 #portal .bc{display:grid;grid-template-columns:120px 1fr auto;gap:18px;align-items:center;border:1px solid var(--line);padding:14px;background:var(--ink);transition:.3s;animation:prise .5s both}
 #portal .bc:hover{border-color:var(--gold);box-shadow:0 22px 40px -28px var(--shadow)}
 #portal .bi .pic{aspect-ratio:1;border-radius:3px}
@@ -96,7 +106,7 @@
 #portal table{width:100%;border-collapse:collapse;font-size:14px}
 #portal th{text-align:left;font:500 12px var(--sans);letter-spacing:.06em;color:var(--mute);text-transform:uppercase}
 #portal th,#portal td{padding:12px 14px 12px 0;border-bottom:1px solid var(--line);white-space:nowrap}
-#portal form{max-width:540px}
+/* ===== 7. FORMS and the hour picker ===== */#portal form{max-width:540px}
 #portal label,#portal legend{display:block;margin:0 0 18px;font-size:11px;letter-spacing:.08em;color:var(--mute);text-transform:uppercase}
 #portal input:not([type=radio]),#portal select,#portal textarea{display:block;width:100%;margin-top:6px;background:transparent;border:0;border-bottom:1px solid var(--line);color:var(--text);padding:10px 0;font:300 16px var(--sans);letter-spacing:0;text-transform:none;transition:border-color .3s}
 #portal input:focus,#portal select:focus,#portal textarea:focus{outline:0;border-color:var(--gold)}
@@ -111,7 +121,7 @@
 #portal .hrs label:hover{border-color:var(--gold);transform:translateY(-1px)}
 #portal .hrs input:checked+label{background:linear-gradient(135deg,#d8bb70,#a98530);border-color:transparent;color:#1a1230;box-shadow:0 8px 16px -8px rgba(169,133,48,.9)}
 #portal .hrs input:focus-visible+label{outline:2px solid var(--gold);outline-offset:2px}
-#portal .stp{display:flex;gap:28px;margin:0 0 26px;flex-wrap:wrap}
+/* ===== 8. BOOKING FLOW: steps, service cards, provider cards ===== */#portal .stp{display:flex;gap:28px;margin:0 0 26px;flex-wrap:wrap}
 #portal .stp i{display:flex;align-items:center;gap:10px;font-style:normal;color:var(--mute);font-size:14px}
 #portal .stp b{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;border:1px solid var(--line);font-size:13px;color:var(--mute)}
 #portal .stp .on{color:var(--text)}
@@ -135,10 +145,7 @@
 #portal .two form{max-width:none}
 #portal .sum{position:sticky;top:90px}
 #portal .sum .pic{aspect-ratio:16/9;margin-bottom:14px}
-#portal .pic{position:relative;aspect-ratio:4/3;overflow:hidden;background:linear-gradient(135deg,var(--alt),rgba(75,42,123,.2));display:grid;place-items:center}
-#portal .pic:before{content:attr(data-n);font:italic 1.1rem var(--serif);color:var(--mute)}
-#portal .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
-#portal .split{display:grid;grid-template-columns:1.1fr 1fr;min-height:100vh}
+/* ===== 9. SIGN IN and SIGN UP ===== */#portal .split{display:grid;grid-template-columns:1.1fr 1fr;min-height:100vh}
 #portal .split .l{padding:clamp(32px,6vw,90px);background:radial-gradient(500px 300px at 80% 10%,rgba(216,187,112,.25),transparent),linear-gradient(160deg,#171347,#4b2a7b);color:#f2eee4;display:flex;flex-direction:column;justify-content:center}
 #portal .split .l h1{font-size:clamp(44px,6vw,76px);margin:14px 0 18px;color:#f2eee4}
 #portal .split .l h1 em{color:#d8bb70;font-style:italic}
@@ -149,7 +156,7 @@
 #portal .split .r{display:flex;align-items:center;padding:clamp(28px,5vw,70px)}
 #portal .split .r form{width:100%;max-width:420px;margin:0 auto}
 #portal .split .r h2{margin:8px 0 8px}
-#md .modal{position:fixed;inset:0;z-index:80;background:rgba(10,8,25,.62);backdrop-filter:blur(6px);display:grid;place-items:center;padding:20px;animation:fade .25s both}
+/* ===== 10. POPUPS and toasts ===== */#md .modal{position:fixed;inset:0;z-index:80;background:rgba(10,8,25,.62);backdrop-filter:blur(6px);display:grid;place-items:center;padding:20px;animation:fade .25s both}
 #md .box{background:var(--ink);color:var(--text);border:1px solid var(--gold);border-radius:6px;padding:clamp(24px,4vw,34px);width:min(100%,440px);max-height:88vh;overflow:auto;box-shadow:0 50px 90px -30px rgba(0,0,0,.7);animation:pop .45s cubic-bezier(.2,1.2,.3,1) both;font:300 15px/1.6 var(--sans)}
 #md .box h2{font:500 28px/1.15 var(--serif);margin:0 0 12px}
 #md .box p{color:var(--mute);margin:0 0 12px}
@@ -161,6 +168,13 @@
 #md .box .bt2{display:inline-block;background:none;border:1px solid var(--line);color:var(--text);padding:10px 20px;font:400 13px var(--sans);cursor:pointer;border-radius:2px}
 #md .box .btn{position:relative;overflow:hidden;background:linear-gradient(135deg,#d8bb70,#a98530);color:#1a1230;border:0;padding:11px 24px;font:500 14px var(--sans);cursor:pointer;border-radius:2px}
 #md .box .btn.dg{background:#b3412f;color:#fff}
+#md .callbox{text-align:center}
+#md .callbox .ring{width:64px;height:64px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;color:var(--gold);border:1px solid var(--gold);animation:ring 2s ease-in-out infinite}
+#md .callbox .ring svg{width:26px;height:26px;fill:currentColor}
+#md .callbox .phone{font:500 clamp(26px,6vw,34px) var(--serif);color:var(--text);letter-spacing:.04em;margin:4px 0 6px}
+#md .callbox .mf{justify-content:center;flex-wrap:wrap}
+#md .callbox .btn{text-decoration:none;display:inline-block}
+@keyframes ring{50%{box-shadow:0 0 0 12px rgba(216,187,112,.14)}}
 #md .box.danger{border-color:#b3412f}
 #md .chk{display:block;width:64px;height:64px;margin:0 auto 14px}
 #md .chk circle{fill:none;stroke:var(--gold);stroke-width:2;stroke-dasharray:152;stroke-dashoffset:152;animation:draw .7s .1s forwards}
@@ -180,8 +194,8 @@
 #portal .dock a{text-align:center;padding:15px 4px;font-size:12px;letter-spacing:.04em;color:var(--mute)!important}
 #portal .dock a.on{color:var(--gold)!important;box-shadow:inset 0 2px 0 var(--gold)}
 #portal main{padding-bottom:120px}
-#portal .pth{bottom:74px}
-#tt{bottom:84px}
+#portal .fab{bottom:74px}
+#tt{bottom:130px}
 #portal .stats{grid-template-columns:repeat(2,1fr)}
 #portal .g2,#portal .two,#portal .split{grid-template-columns:1fr}
 #portal .split .l{padding:48px 24px}

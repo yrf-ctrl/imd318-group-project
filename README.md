@@ -10,10 +10,11 @@ Students book laundry or ironing from fellow verified students, choosing the **p
 | Part | What it does |
 | --- | --- |
 | Website | Full-page luxury landing page with a scroll-driven washing machine, services, team and org chart |
-| Languages | English, Bahasa Melayu and Mandarin (buttons in the header, choice is remembered) |
+| Languages | English, Bahasa Melayu and Mandarin on the website **and** in the portal (one choice, remembered) |
 | Themes | White luxury by default, UiTM purple dark mode (round button in the header and in the portal) |
 | Student portal | Sign in to your own dashboard, book, pay, edit or cancel, with a confirmation popup before every important step |
 | Admin area | `admin.html`: every transaction, the user database, sign-up counts and revenue, locked behind a secret code |
+| Call your provider | A Call button on the provider list and on every booking opens a popup with the number, a Call now button and Copy |
 | Time picker | Pickup and delivery use a date plus a clock-style hour grid, no minutes |
 
 ## Folder structure
@@ -86,14 +87,14 @@ The portal is a demo. Accounts and bookings are stored in the browser (`localSto
 
 ## Team
 
-Replace this table with your names, roles and student IDs.
-
 | Name | Role |
 | --- | --- |
-| Asyraf | Group leader |
-| Member 2 | Operations |
-| Member 3 | Technology |
-| Member 4 | Design |
-| Member 5 | Finance |
+| Asyraf | Chief Executive Officer (CEO) |
+| Sazaril | Chief Technology Officer (CTO) |
+| Syukri | Chief Operations Officer (COO) |
+| Idzwan | Chief Financial Officer (CFO) |
+| Amirul | Chief Design Officer (CDO) |
 
 Course: IMD318, Universiti Teknologi MARA (UiTM) Rembau, 2026.
+
+For a plain-English explanation of every file, read `CODE-GUIDE.md`.
